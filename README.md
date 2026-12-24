@@ -1,11 +1,11 @@
 # ICT Career Roadmap & Practical Portfolio
 
-> **A hands-on development handbook for building job-ready skills in IT Support, Systems Administration, Networking, Cybersecurity, IT Automation and C#/.NET Software Development.**
+> **A hands-on development handbook for building job-ready skills in IT Support, Systems Administration, Networking, Cybersecurity, IT Automation, Cloud Administration and IT Operations.**
 
 This repository is the master plan for a practical ICT portfolio. It is designed to be followed project by project. Each project should produce working technical evidence—not just notes or copied tutorials—that can be demonstrated to recruiters and discussed in interviews.
 
 **Primary career direction:** IT Support / Service Desk / Desktop Support / Junior Systems & Network Support  
-**Supporting capabilities:** Cybersecurity fundamentals, scripting and automation, application support, C#/.NET development  
+**Supporting capabilities:** Cybersecurity fundamentals, scripting and automation, application support, cloud services and IT operations  
 **Approach:** Learn → Plan → Build → Test → Troubleshoot → Document → Publish
 
 ---
@@ -17,11 +17,11 @@ This repository is the master plan for a practical ICT portfolio. It is designed
 - [3. Skills map](#3-skills-map)
 - [4. Project portfolio](#4-project-portfolio)
   - [Project 1 — Windows Server and Active Directory Lab](#project-1--windows-server-and-active-directory-administration-lab)
-  - [Project 2 — IT Service Desk and Asset Management System](#project-2--it-service-desk-and-asset-management-system)
+  - [Project 2 — IT Service Management and Asset Lifecycle Lab](#project-2--it-service-management-and-asset-lifecycle-lab)
   - [Project 3 — Network Troubleshooting and Monitoring Toolkit](#project-3--network-troubleshooting-and-monitoring-toolkit)
   - [Project 4 — Windows IT Support Automation Toolkit](#project-4--windows-it-support-automation-toolkit)
   - [Project 5 — Cybersecurity and Defensive Assessment Lab](#project-5--cybersecurity-and-defensive-assessment-lab)
-  - [Project 6 — Banking Management REST API](#project-6--banking-management-rest-api)
+  - [Project 6 — Backup, Recovery and Disaster Recovery Lab](#project-6--backup-recovery-and-disaster-recovery-lab)
 - [5. Suggested development sequence](#5-suggested-development-sequence)
 - [6. Definition of done](#6-definition-of-done-portfolio-quality-standard)
 - [7. GitHub standards](#7-github-standards)
@@ -43,7 +43,6 @@ Build credible practical evidence for entry-level roles such as:
 - Junior Systems Administrator
 - Junior Network Support Technician
 - Application Support Analyst
-- Junior C#/.NET Developer
 
 The portfolio should demonstrate that I can:
 
@@ -52,8 +51,9 @@ The portfolio should demonstrate that I can:
 3. Perform foundational Windows administration tasks in a safe lab.
 4. Automate repetitive support tasks using PowerShell and Python.
 5. Apply security fundamentals and document risks and remediation.
-6. Design, build, test and document a maintainable software application.
-7. Communicate technical work clearly to technical and non-technical people.
+6. Manage IT assets, service requests, changes and operational documentation using established IT service practices.
+7. Plan and test backup, recovery and disaster recovery procedures.
+8. Communicate technical work clearly to technical and non-technical people.
 
 This is a learning and evidence plan. A topic is not a professional competency merely because it appears in this README. Only claim skills that have been practised and can be demonstrated.
 
@@ -111,7 +111,9 @@ Adjust the hours to your actual availability. Consistency and finished evidence 
 | Networking | IPv4, subnetting, DNS, DHCP, routing basics, TCP/UDP, Wi-Fi | Network diagrams, diagnostic reports, monitoring tool |
 | Cybersecurity | Least privilege, patching, firewall basics, secure configuration, risk assessment | Defensive assessment reports and remediation |
 | Automation | PowerShell, Python, error handling, logging, scheduled tasks | Reusable scripts and sample output |
-| Software development | C#, OOP, ASP.NET Core, REST, SQL, testing, Git | Working application, API docs, tests and diagrams |
+| IT service management | Incident, request, problem, change and asset management; prioritisation; SLAs | Service workflows, ticket records, asset register and knowledge articles |
+| Cloud and endpoint administration | Microsoft 365 concepts, identity, device management, access policies and endpoint security | Configuration notes, access reviews and endpoint administration evidence |
+| Backup and continuity | Backup types, retention, restore testing, recovery objectives and documentation | Backup plan, restore evidence and disaster recovery runbook |
 | Professional practice | Documentation, communication, prioritisation, version control | READMEs, change logs, issue records and project notes |
 
 ### Foundational topics to review
@@ -122,7 +124,8 @@ Adjust the hours to your actual availability. Consistency and finished evidence 
 - IPv4 addressing, subnet masks, default gateways and DNS.
 - DHCP leases, name resolution and basic routing.
 - Command-line use in Command Prompt and PowerShell.
-- Basic SQL, relational database concepts and application architecture.
+- IT service management concepts: incident, service request, problem, change, asset and configuration management.
+- Backup concepts: full, incremental and differential backups; retention; recovery point and recovery time objectives.
 - Authentication, authorisation, least privilege and secure handling of credentials.
 
 ---
@@ -276,135 +279,123 @@ Replace placeholders with your own lab values. Some commands require elevated pe
 
 ---
 
-## Project 2 — IT Service Desk and Asset Management System
+## Project 2 — IT Service Management and Asset Lifecycle Lab
 
 **Priority:** 2  
-**Career relevance:** IT Support, Service Desk, Application Support, Junior .NET Development  
-**Technologies:** C#, ASP.NET Core Web API, Entity Framework Core, SQL Server, HTML, CSS, JavaScript, Git.
+**Career relevance:** IT Support, Service Desk, Desktop Support, IT Operations  
+**Technologies:** GLPI or another established service desk platform, a spreadsheet or CSV asset register, ITIL 4 concepts, Windows administration, documentation.
 
 ### Business scenario
 
-A company receives support requests through calls and emails. Requests are lost, technicians cannot see ownership clearly, and managers cannot track resolution progress. Build a central system to record incidents and manage company IT assets.
+A growing organisation receives incidents and service requests through calls, email and walk-ins. Technicians have no consistent way to prioritise work, track ownership, manage IT equipment or record resolutions. Configure and operate a service management environment using an established platform rather than building a ticketing application.
 
-### Core user roles
+### Learning objectives
 
-- **Employee:** Creates and views their own tickets.
-- **Technician:** Views assigned tickets, updates status and records troubleshooting.
-- **IT Manager:** Assigns tickets, manages assets and views operational summaries.
-- **Administrator:** Manages users, roles and system configuration.
+- Distinguish incidents, service requests, problems and changes.
+- Record, categorise, prioritise and assign tickets.
+- Understand impact, urgency and priority.
+- Track response and resolution targets.
+- Maintain an accurate hardware and software asset register.
+- Document troubleshooting and resolutions in a knowledge base.
+- Escalate incidents and communicate progress professionally.
+- Review ticket trends and identify recurring problems.
 
-### Functional requirements
-
-**Ticket management**
-- [ ] Create a ticket with a subject, description and category.
-- [ ] Set priority: Low, Medium, High or Critical.
-- [ ] Track status: Open, Assigned, In Progress, Waiting, Resolved or Closed.
-- [ ] Assign a ticket to a technician.
-- [ ] Record troubleshooting notes and resolution details.
-- [ ] Record created, updated and resolved dates.
-- [ ] Maintain a history of ticket status changes.
-
-**Asset management**
-- [ ] Register an asset with asset tag, type, manufacturer and model.
-- [ ] Record serial number and purchase or warranty details where appropriate.
-- [ ] Assign an asset to an employee or department.
-- [ ] Track asset status: In Stock, Assigned, Under Repair or Retired.
-- [ ] Search and filter assets.
-
-**User and access management**
-- [ ] Authenticate users.
-- [ ] Apply role-based authorisation.
-- [ ] Prevent employees from accessing other employees' private tickets.
-- [ ] Validate all input on the server.
-- [ ] Store passwords using a recognised password-hashing implementation; never store plain-text passwords.
-
-**Dashboard**
-- [ ] Display open, assigned and resolved ticket counts.
-- [ ] Show tickets by priority and status.
-- [ ] Show overdue tickets using a clearly documented rule.
-- [ ] Allow filtering by date, category and technician.
-
-### Suggested data model
+### Suggested service workflow
 
 ```text
-User
- ├── UserId
- ├── FullName
- ├── Email
- └── Role
-
-Ticket
- ├── TicketId
- ├── Title
- ├── Description
- ├── Priority
- ├── Status
- ├── CreatedByUserId
- └── AssignedToUserId
-
-TicketComment
- ├── CommentId
- ├── TicketId
- ├── UserId
- ├── Comment
- └── CreatedAt
-
-Asset
- ├── AssetId
- ├── AssetTag
- ├── AssetType
- ├── SerialNumber
- ├── Status
- └── AssignedToUserId
-
-TicketHistory
- ├── HistoryId
- ├── TicketId
- ├── ChangedByUserId
- ├── OldStatus
- ├── NewStatus
- └── ChangedAt
+User reports an issue
+        |
+Log and categorise ticket
+        |
+Assess impact and urgency
+        |
+Set priority and assign owner
+        |
+Investigate and communicate
+        |
+Resolve and verify with user
+        |
+Document solution and close
 ```
 
-Treat this as a starting design. Refine relationships, constraints and indexes as you implement the database.
+### Implementation milestones
 
-### Implementation phases
+**Milestone 1 — Choose and prepare the platform**
+- [ ] Review GLPI and select a suitable version or hosted evaluation environment.
+- [ ] Read the platform's installation and security documentation.
+- [ ] Deploy it locally or in a safe test environment.
+- [ ] Configure fictional departments, locations and technician accounts.
+- [ ] Take a backup or snapshot before major changes.
 
-1. **Requirements and design:** Use cases, role permissions, ER diagram and API route plan.
-2. **Database:** Create entities, relationships, migrations and sample seed data.
-3. **Backend:** Implement ticket and asset operations with validation.
-4. **Authentication:** Add login and role-based access control.
-5. **Frontend:** Build responsive screens for employees, technicians and managers.
-6. **Testing:** Test permissions, invalid inputs, status transitions and data integrity.
-7. **Documentation:** Add screenshots, API examples, setup instructions and a demo workflow.
+**Milestone 2 — Design the service desk**
+- [ ] Define ticket categories such as hardware, software, access, email and connectivity.
+- [ ] Define priority rules using impact and urgency.
+- [ ] Define ticket statuses and escalation rules.
+- [ ] Create sample users and technician roles.
+- [ ] Configure notifications where supported.
 
-### Example API routes
+**Milestone 3 — Practise incident management**
+- [ ] Log at least 15 fictional incidents.
+- [ ] Categorise and prioritise each incident consistently.
+- [ ] Assign incidents to the appropriate support queue or technician.
+- [ ] Add investigation notes and user communications.
+- [ ] Resolve and close tickets only after recording the outcome.
+- [ ] Escalate a selection of incidents and explain why.
 
-| Method | Route | Purpose |
+**Milestone 4 — Practise service requests and knowledge management**
+- [ ] Create request workflows for account access, software installation and equipment requests.
+- [ ] Write at least five knowledge-base articles.
+- [ ] Include symptoms, diagnostic steps, resolution and escalation conditions.
+- [ ] Link relevant articles to example tickets.
+
+**Milestone 5 — Asset lifecycle management**
+- [ ] Create an asset register for fictional laptops, desktops, monitors and peripherals.
+- [ ] Record asset tag, serial number, model, assigned user, location and status.
+- [ ] Track procurement, assignment, repair, return and retirement.
+- [ ] Record warranty and support dates where relevant.
+- [ ] Document how assets are securely wiped or disposed of at end of life.
+
+**Milestone 6 — Service review**
+- [ ] Review open, overdue and resolved tickets.
+- [ ] Calculate a simple first-response and resolution-time summary from the service desk platform.
+- [ ] Identify recurring incidents that may indicate an underlying problem.
+- [ ] Recommend at least three service improvements.
+- [ ] Prepare a short monthly service review.
+
+### Example incident scenarios
+
+| Scenario | What to record | Skills demonstrated |
 |---|---|---|
-| POST | /api/tickets | Create a ticket |
-| GET | /api/tickets | List tickets permitted to the user |
-| GET | /api/tickets/{id} | View a ticket |
-| PATCH | /api/tickets/{id}/status | Update ticket status |
-| POST | /api/tickets/{id}/comments | Add a work note |
-| GET | /api/assets | List assets |
-| POST | /api/assets | Register an asset |
-| PATCH | /api/assets/{id}/assign | Assign an asset |
+| Employee cannot connect to Wi-Fi | Device, location, error, checks and resolution | Structured troubleshooting |
+| User is locked out | Identity verification process, account status and action | Account support and procedure |
+| Printer is unavailable | Queue, connectivity, service and test page results | Desktop support |
+| Laptop is running slowly | Symptoms, resource checks and findings | Workstation diagnostics |
+| New employee needs access | Approval, access required and completion | Service request fulfilment |
 
-### Testing requirements
+### Priority example
 
-- Employee cannot view another employee's restricted ticket.
-- Technician cannot access administrator-only functions.
-- Required fields cannot be empty.
-- Invalid status changes are rejected.
-- Ticket history is recorded when a status changes.
-- Asset tags are unique.
-- API errors return appropriate HTTP status codes.
-- Database operations handle failures safely.
+Use a documented matrix rather than assigning priority based on who complains loudest.
 
-**Stretch goals:** Email notifications, file attachments with safe validation, SLA rules, exportable reports and audit logging.
+| Impact / Urgency | Low urgency | Medium urgency | High urgency |
+|---|---|---|---|
+| Low impact | Low | Low | Medium |
+| Medium impact | Low | Medium | High |
+| High impact | Medium | High | Critical |
 
-**Done when:** A user can create a ticket, a technician can resolve it, the history is preserved, and access restrictions are verified by automated tests.
+Adapt the matrix to the fictional organisation and explain your choices.
+
+### Completion deliverables
+
+- Service desk platform setup guide and screenshots.
+- Ticket categorisation and priority matrix.
+- At least 15 completed fictional incident records.
+- Five knowledge-base articles.
+- Asset register with at least 20 fictional assets.
+- Incident escalation examples.
+- Monthly service review with improvement recommendations.
+- Reflection on how consistent ticket handling improves support quality.
+
+**Done when:** You can demonstrate the lifecycle of an incident from logging to closure, explain your prioritisation, locate an asset's history and show how a knowledge article supports resolution.
 
 ---
 
@@ -625,81 +616,110 @@ Date:
 
 ---
 
-## Project 6 — Banking Management REST API
+## Project 6 — Backup, Recovery and Disaster Recovery Lab
 
 **Priority:** 6  
-**Career relevance:** Junior C#/.NET Developer, Backend Developer, Application Support  
-**Technologies:** C#, ASP.NET Core Web API, Entity Framework Core, SQL Server, Swagger/OpenAPI, xUnit.
+**Career relevance:** IT Support, Systems Administration, IT Operations, Business Continuity  
+**Technologies:** Windows Backup or another reputable backup utility, Windows client/server VMs, external or virtual storage, PowerShell, documentation.
 
 ### Business scenario
 
-Build a learning application that exposes banking-style operations through a REST API. Use fictional customers and synthetic data only. This is not a real banking or payment system.
+A small organisation must protect business files and restore service after accidental deletion, device failure or a major outage. Design and test a small backup and recovery plan in a lab using fictional data.
 
-### Functional requirements
+### Learning objectives
 
-- [ ] Register and retrieve fictional customers.
-- [ ] Create accounts for customers.
-- [ ] View account details and balances.
-- [ ] Deposit funds.
-- [ ] Withdraw funds subject to business rules.
-- [ ] Transfer funds between accounts.
-- [ ] Retrieve transaction history.
-- [ ] Validate requests and return useful errors.
-- [ ] Authenticate users and authorise protected operations.
-- [ ] Record an audit trail for important operations.
+- Explain the difference between backup, synchronisation, replication and archiving.
+- Compare full, incremental and differential backups.
+- Define a retention policy.
+- Understand Recovery Point Objective (RPO) and Recovery Time Objective (RTO).
+- Apply the 3-2-1 backup principle.
+- Restore individual files and a complete test workload.
+- Verify backup integrity and document recovery results.
+- Create a practical disaster recovery runbook.
 
-### Suggested architecture
+### Lab design
 
 ```text
-API / Controllers
-       |
-Application Services
-       |
-Domain / Business Rules
-       |
-Data Access Layer
-       |
-Entity Framework Core
-       |
-SQL Server
+       Test workstation / server
+                 |
+          Protected data
+                 |
+          Backup process
+                 |
+       +---------+----------+
+       |                    |
+  Backup location A    Backup location B
+  (separate disk)      (separate location
+                        or offline copy)
+
+       Restore into an isolated test location
+                 |
+          Verify recovered files
 ```
 
-Keep controllers thin. Put business rules in application or domain services rather than scattering them throughout endpoints.
+Use only synthetic files and test systems. A second virtual disk can be used for initial practice, but it is not a substitute for an independently stored backup in a real environment.
 
-### Important business rules
+### Implementation milestones
 
-- Amounts must be greater than zero.
-- An account cannot withdraw more than its available balance.
-- A transfer must debit one account and credit the other as one atomic database operation.
-- A failed transfer must not leave only one side applied.
-- Accounts must be valid and permitted for the authenticated user.
-- Monetary values must use an appropriate decimal type, not floating-point types.
-- Transactions must be recorded consistently.
+**Milestone 1 — Define the recovery requirements**
+- [ ] Create a fictional organisation and identify its critical data.
+- [ ] Classify data by importance.
+- [ ] Define an RPO and RTO for each data category.
+- [ ] Choose backup frequency and retention periods.
+- [ ] Document the risks and assumptions.
 
-### Implementation phases
+**Milestone 2 — Prepare the backup environment**
+- [ ] Create a test workstation or server VM.
+- [ ] Generate sample documents and folders.
+- [ ] Prepare a separate backup destination.
+- [ ] Configure access permissions for backup storage.
+- [ ] Record the initial state and take a VM snapshot.
 
-1. Define entities and business rules.
-2. Design the database and relationships.
-3. Implement account and customer endpoints.
-4. Implement deposit and withdrawal services.
-5. Implement atomic transfers using database transactions.
-6. Add authentication and authorisation.
-7. Add validation and consistent error responses.
-8. Write unit and integration tests.
-9. Document endpoints using Swagger/OpenAPI.
+**Milestone 3 — Configure backups**
+- [ ] Perform an initial full backup.
+- [ ] Configure a recurring backup schedule.
+- [ ] Apply a retention policy.
+- [ ] Keep a second copy in a separate location or offline medium where possible.
+- [ ] Record job status, timestamps and failures.
+
+**Milestone 4 — Test restoration**
+- [ ] Delete a sample file and restore it.
+- [ ] Restore a folder to an alternate location.
+- [ ] Simulate a damaged or unavailable source VM.
+- [ ] Recover the test workload using your documented process.
+- [ ] Verify file contents and permissions.
+- [ ] Record actual recovery time and compare it with the target RTO.
+
+**Milestone 5 — Disaster recovery exercise**
+- [ ] Write a step-by-step recovery runbook.
+- [ ] Define roles and communication responsibilities.
+- [ ] Document recovery order for critical services.
+- [ ] Perform a tabletop exercise for a server outage.
+- [ ] Record gaps, lessons and corrective actions.
+- [ ] Update the plan after testing.
+
+### Test scenarios
+
+| Scenario | Expected evidence |
+|---|---|
+| User deletes an important file | File restored and verified |
+| Backup job fails | Failure detected, logged and investigated |
+| Backup destination unavailable | Alert or documented detection and recovery action |
+| Server VM is unavailable | Recovery steps and measured restoration time |
+| Restored file is incomplete or corrupt | Integrity check identifies the problem |
 
 ### Completion deliverables
 
-- Architecture diagram.
-- Database ER diagram.
-- Source code with meaningful project structure.
-- Swagger documentation and example requests.
-- Unit and integration test results.
-- Setup instructions and sample configuration.
-- Screenshots of successful and rejected operations.
-- Explanation of how transaction consistency is maintained.
+- Backup policy and data classification.
+- RPO/RTO table with reasons.
+- Backup architecture diagram.
+- Screenshots or logs of successful and failed backup jobs.
+- File and folder restore evidence.
+- Disaster recovery runbook.
+- Recovery test report including actual recovery times.
+- Lessons learned and proposed improvements.
 
-**Stretch goals:** Refresh tokens, structured logging, Docker-based local development, CI workflow and API rate limiting.
+**Done when:** You can explain what is protected, how often it is protected, how long backups are retained, and demonstrate a successful restore—not merely show that a backup job completed.
 
 ---
 
@@ -710,11 +730,11 @@ The sequence below builds foundations before introducing more complex work.
 | Stage | Focus | Target outcome |
 |---|---|---|
 | 1 | Windows Server Lab | Understand domain-based administration |
-| 2 | Service Desk System | Build a practical support workflow application |
+| 2 | IT Service Management Lab | Operate incident, request and asset-management workflows |
 | 3 | Network Toolkit | Automate repeatable diagnostics |
 | 4 | Windows Automation | Reduce repetitive support tasks |
 | 5 | Defensive Security Lab | Assess and document security configuration |
-| 6 | Banking REST API | Demonstrate backend engineering |
+| 6 | Backup and Recovery Lab | Demonstrate backup planning and tested recovery |
 
 ### Suggested 16-week plan
 
@@ -723,11 +743,11 @@ This is a planning estimate, not a deadline. Extend a stage when the acceptance 
 | Weeks | Work |
 |---|---|
 | 1–3 | Windows Server lab foundations and troubleshooting |
-| 4–7 | Service Desk requirements, database, API and core UI |
+| 4–7 | Service desk platform, incident workflows and asset register |
 | 8–9 | Network troubleshooting toolkit |
 | 10–11 | Windows automation scripts |
 | 12–13 | Defensive security lab and reports |
-| 14–16 | Banking REST API foundations, operations and tests |
+| 14–16 | Backup strategy, restore testing and disaster recovery exercise |
 
 If you have fewer hours available, spread the plan over more weeks. Do not sacrifice testing or documentation to finish faster.
 
@@ -799,23 +819,19 @@ windows-server-active-directory-lab/
 └── .gitignore
 ```
 
-Example structure for a .NET application:
+Example structure for an IT service management portfolio:
 
 ```text
-it-service-desk/
+it-service-management-lab/
 ├── README.md
 ├── docs/
 │   ├── requirements.md
 │   ├── architecture.md
 │   └── database-design.md
-├── src/
-│   ├── Api/
-│   ├── Application/
-│   ├── Domain/
-│   └── Infrastructure/
-├── tests/
-│   ├── UnitTests/
-│   └── IntegrationTests/
+├── service-workflows/
+├── asset-register/
+├── knowledge-base/
+├── incident-reports/
 ├── screenshots/
 └── .gitignore
 ```
@@ -828,10 +844,10 @@ Use small commits that describe a real change:
 
 ```text
 docs: add Windows lab architecture
-feat: create domain user management service
-fix: validate ticket status transitions
-test: cover account transfer failure
-chore: add local development configuration
+docs: document incident priority matrix
+ops: add asset lifecycle procedure
+fix: clarify DNS troubleshooting steps
+test: verify file restoration procedure
 ```
 
 Avoid vague messages such as `update`, `changes` or `final version`.
@@ -890,12 +906,19 @@ For each project, prepare a short explanation using this structure:
 - What is the difference between a vulnerability and a threat?
 - How do you ensure a security test is authorised?
 
-**Software development**
-- Why use dependency injection?
-- What belongs in a controller versus a service?
-- How do you validate input?
-- Why should a money transfer use an atomic transaction?
-- How do you test business rules?
+**IT service management**
+- What is the difference between an incident and a service request?
+- How do impact and urgency determine priority?
+- What information belongs in a useful incident record?
+- When should an incident be escalated?
+- Why is an accurate asset register important?
+
+**Backup and recovery**
+- What is the difference between a full and incremental backup?
+- What do RPO and RTO mean?
+- Why should a restore be tested regularly?
+- What does the 3-2-1 backup principle recommend?
+- What should a disaster recovery runbook contain?
 
 ---
 
@@ -916,17 +939,15 @@ Update this section as work is completed. Do not tick an item until you have evi
 - [ ] Five incident reports documented
 - [ ] README, diagrams and screenshots published
 
-## Project 2 — IT Service Desk
-- [ ] Requirements written
-- [ ] Use cases and role permissions designed
-- [ ] ER diagram created
-- [ ] Database implemented
-- [ ] Ticket workflow implemented
-- [ ] Asset management implemented
-- [ ] Authentication and authorisation implemented
-- [ ] Frontend completed
-- [ ] Automated tests written
-- [ ] Screenshots and API documentation published
+## Project 2 — IT Service Management Lab
+- [ ] Service desk platform selected and configured
+- [ ] Ticket categories and priority matrix documented
+- [ ] Fifteen fictional incidents recorded and resolved
+- [ ] Service request workflows practised
+- [ ] Five knowledge-base articles written
+- [ ] Twenty fictional assets registered
+- [ ] Escalation examples documented
+- [ ] Monthly service review completed
 
 ## Project 3 — Network Toolkit
 - [ ] Requirements written
@@ -956,16 +977,16 @@ Update this section as work is completed. Do not tick an item until you have evi
 - [ ] Remediation and retesting documented
 - [ ] Final report published
 
-## Project 6 — Banking REST API
-- [ ] Requirements and business rules written
-- [ ] Architecture and ER diagram created
-- [ ] Customer and account operations implemented
-- [ ] Deposit and withdrawal implemented
-- [ ] Atomic transfer implemented
-- [ ] Authentication and authorisation implemented
-- [ ] Unit and integration tests written
-- [ ] Swagger documentation published
-- [ ] Setup guide and demonstration published
+## Project 6 — Backup and Recovery Lab
+- [ ] Data classification and recovery requirements written
+- [ ] RPO and RTO targets defined
+- [ ] Backup environment prepared
+- [ ] Full and recurring backups configured
+- [ ] Retention policy documented
+- [ ] File and folder restores tested
+- [ ] Recovery time measured
+- [ ] Disaster recovery runbook written
+- [ ] Recovery exercise and final report published
 
 ---
 
@@ -988,13 +1009,15 @@ Use official documentation as the primary reference. Tutorials can help explain 
 - [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)
 - [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
 
-### C# and .NET
-- [C# documentation](https://learn.microsoft.com/dotnet/csharp/)
-- [ASP.NET Core documentation](https://learn.microsoft.com/aspnet/core/)
-- [Entity Framework Core](https://learn.microsoft.com/ef/core/)
-- [xUnit documentation](https://xunit.net/)
+### IT service management
+- [ITIL](https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1)
+- [GLPI documentation](https://glpi-user-documentation.readthedocs.io/)
 
-### Development workflow
+### Backup and recovery
+- [Microsoft Windows Server backup documentation](https://learn.microsoft.com/windows-server/administration/windows-commands/windows-server-backup)
+- [Microsoft Learn](https://learn.microsoft.com/)
+
+### Technical workflow
 - [Git documentation](https://git-scm.com/doc)
 - [GitHub Skills](https://skills.github.com/)
 
